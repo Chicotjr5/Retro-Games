@@ -2,6 +2,8 @@
 
 Una pequeña colección de juegos retro para el navegador, con estética arcade pixelada (fuentes *Press Start 2P* y *VT323*). Todo funciona con HTML, CSS y JavaScript puro, **sin dependencias externas**.
 
+<img width="1880" height="938" alt="image" src="https://github.com/user-attachments/assets/a56c5c5f-04ee-4f85-9419-40c668388485" />
+
 ## Juegos
 
 | Juego | Ruta | Descripción |
