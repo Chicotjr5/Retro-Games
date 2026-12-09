@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,18 +15,18 @@
   </head>
   <body>
     <header class="site-header">
-      <h1 class="title"><a class="title-link" href="/">Snake</a></h1>
-      <p class="subtitle">Eat, grow, don't bite yourself!</p>
+      <h1 class="title"><a class="title-link" href="../">Snake</a></h1>
+      <p class="subtitle">¡Come, crece y no te muerdas la cola!</p>
     </header>
 
     <main class="container">
       <div class="score-bar">
         <div class="score-box">
-          <span class="score-label">Score</span>
+          <span class="score-label">Puntos</span>
           <span class="score-value" id="current-score">0</span>
         </div>
         <div class="score-box">
-          <span class="score-label">Best</span>
+          <span class="score-label">Mejor</span>
           <span class="score-value" id="best-score">0</span>
         </div>
       </div>
@@ -35,22 +36,22 @@
         <div class="game-message" id="game-message">
           <p id="message-text"></p>
           <div class="message-buttons">
-            <button class="btn btn-primary" id="retry-btn">Try again</button>
+            <button class="btn btn-primary" id="retry-btn">Intentar de nuevo</button>
           </div>
         </div>
       </div>
 
       <div class="game-bar">
-        <button class="btn btn-ghost" id="pause-btn">Pause</button>
-        <button class="btn btn-ghost" id="new-game-btn">New Game</button>
+        <button class="btn btn-ghost" id="pause-btn">Pausar</button>
+        <button class="btn btn-ghost" id="new-game-btn">Nueva partida</button>
       </div>
 
       <p class="hint controls-hint">
-        Use <span class="key-hint">Arrow Keys</span> or <span class="key-hint">WASD</span> to play
-        &middot; <span class="key-hint">Space</span> to pause
+        Usa las <span class="key-hint">flechas</span> o <span class="key-hint">WASD</span> para jugar
+        &middot; <span class="key-hint">Espacio</span> para pausar
       </p>
     </main>
 
-    <script src="js/app.js?v=20260901e"></script>
+    <script type="module" src="js/app.js?v=20261122f"></script>
   </body>
 </html>

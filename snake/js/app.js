@@ -202,8 +202,8 @@
   function endGame() {
     gameOver = true;
     stopTimer();
-    messageText.textContent = "Game Over — " + score + " pts";
-    retryBtn.textContent = "Try again";
+    messageText.textContent = "Fin del juego — " + score + " pts";
+    retryBtn.textContent = "Intentar de nuevo";
     overlay.classList.add("active");
   }
 
@@ -220,8 +220,8 @@
   }
 
   function showPausedOverlay() {
-    messageText.textContent = "Paused";
-    retryBtn.textContent = "Resume";
+    messageText.textContent = "Pausado";
+    retryBtn.textContent = "Reanudar";
     overlay.classList.add("active");
   }
 
@@ -230,12 +230,12 @@
     if (paused) {
       paused = false;
       overlay.classList.remove("active");
-      pauseBtn.textContent = "Pause";
+      pauseBtn.textContent = "Pausar";
       startTimer();
     } else {
       paused = true;
       stopTimer();
-      pauseBtn.textContent = "Resume";
+      pauseBtn.textContent = "Reanudar";
       showPausedOverlay();
     }
   }
@@ -245,7 +245,7 @@
     gameOver = false;
     paused = false;
     overlay.classList.remove("active");
-    pauseBtn.textContent = "Pause";
+    pauseBtn.textContent = "Pausar";
     score = 0;
     speed = BASE_SPEED;
     queued = [];
@@ -272,6 +272,8 @@
   }
 
   function onKey(e) {
+    // Ctrl/Cmd/Alt combinations belong to the browser (Ctrl+S, Ctrl+D, ...).
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key in KEY_DIRS) {
       e.preventDefault();
       if (!paused && !gameOver) queueDir(KEY_DIRS[e.key]);
