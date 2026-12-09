@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Resume / start the arcade server (detached, survives the shell session).
+# Reinicia el servicio de usuario retro-games (systemd --user, arranca solo al iniciar el equipo).
 # Usage: ./start.sh
-cd /opt/proyectos/web || exit 1
-setsid nohup node server.js > /tmp/arcade.log 2>&1 < /dev/null &
-sleep 1.5
-echo "Arcade server started."
+systemctl --user restart retro-games.service || exit 1
+echo "Arcade server reiniciado (systemctl --user status retro-games)."
 echo "  Hub        : http://localhost:3000"
 echo "  Connect 4  : http://localhost:3000/connect-4/"
-echo "  Tailscale  : http://100.71.206.48:3000"
-echo "  Funnel (any net): https://equipo10.tail7a2703.ts.net:10000"
-echo "  Logs       : /tmp/arcade.log"
+echo "  Publico    : https://marchm.net/retro-games/ (via nginx)"
+echo "  Logs       : journalctl --user -u retro-games -f"
