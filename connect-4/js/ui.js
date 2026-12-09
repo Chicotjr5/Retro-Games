@@ -21,8 +21,9 @@
  *   ui.animateDrop(col, player, onLanded);
  */
 
-const UI = (function () {
-  const Board = window.Board;
+import * as Board from "./rules.js";
+
+export const UI = (function () {
 
   function playerClass(player) {
     if (player === Board.RED) return "red";
@@ -239,6 +240,3 @@ const UI = (function () {
 
   return { create };
 })();
-
-// Expose globally for local.js / multiplayer.js.
-window.UI = UI;
