@@ -1,0 +1,15 @@
+{
+  "name": "retro-games",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Colección de juegos retro en navegador con servidor propio sin dependencias",
+  "license": "GPL-3.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
