@@ -9,13 +9,13 @@
  * Note: the AI opponent was removed; this file is pure local PvP.
  */
 
-(function () {
-  const Board = window.Board;
+import * as Board from "./rules.js";
+import { UI } from "./ui.js";
+import { menuView, localView, showView, VIEW_KEY } from "./views.js";
+import { openOnline, leaveIfPresent } from "./multiplayer.js";
 
+(function () {
   // ----- View references -----
-  const menuView = document.getElementById("menu-view");
-  const localView = document.getElementById("local-view");
-  const onlineView = document.getElementById("online-view");
   const statusEl = document.getElementById("local-status");
 
   // ----- Reload resilience (local mode) -----
@@ -25,7 +25,6 @@
   // that the LOCAL view was the last screen, so we only auto-resume after a
   // same-tab reload — not when the page is opened fresh later on.
   const STATE_KEY = "connect4-local-state";
-  const VIEW_KEY = "connect4-view";
 
   // ----- Local game state -----
   let board = null;
@@ -117,22 +116,8 @@
     accepting = true;
   }
 
-  function showView(view) {
-    menuView.classList.add("hidden");
-    localView.classList.add("hidden");
-    onlineView.classList.add("hidden");
-    view.classList.remove("hidden");
-    // Remember whether a local game is on screen (survives a same-tab reload).
-    try {
-      if (view === localView) sessionStorage.setItem(VIEW_KEY, "local");
-      else sessionStorage.removeItem(VIEW_KEY);
-    } catch (err) {
-      /* storage unavailable — auto-resume just won't happen */
-    }
-  }
-
   function playerName(player) {
-    return player === Board.RED ? "Red" : "Yellow";
+    return player === Board.RED ? "Rojo" : "Amarillo";
   }
 
   function startLocalGame() {
@@ -159,7 +144,7 @@
 
   function updateStatus() {
     if (gameOver) return;
-    statusEl.textContent = `${playerName(current)}'s turn`;
+    statusEl.textContent = `Turno de ${playerName(current)}`;
   }
 
   function handleDrop(col) {
@@ -190,7 +175,7 @@
       ui.setInteractive(false);
       ui.showWin(Board.getWinningLine(board, winner));
       ui.setLastMove(pendingDrop.row, pendingDrop.col);
-      statusEl.textContent = `${playerName(winner)} wins! 🎉`;
+      statusEl.textContent = `¡${playerName(winner)} gana! 🎉`;
       clearLocalState(); // finished game: next visit starts fresh
       return;
     }
@@ -198,7 +183,7 @@
       gameOver = true;
       ui.setInteractive(false);
       ui.setLastMove(pendingDrop.row, pendingDrop.col);
-      statusEl.textContent = "It's a draw!";
+      statusEl.textContent = "¡Empate!";
       clearLocalState(); // finished game: next visit starts fresh
       return;
     }
@@ -217,10 +202,10 @@
     el.addEventListener("click", () => {
       const action = el.dataset.action;
       if (action === "open-local") startLocalGame();
-      else if (action === "open-online") window.Multiplayer.openOnline();
+      else if (action === "open-online") openOnline();
       else if (action === "back-menu") {
         showView(menuView);
-        window.Multiplayer.leaveIfPresent();
+        leaveIfPresent();
         clearLocalState(); // leaving to the menu abandons the local game
       } else if (action === "restart") {
         startLocalGame();
@@ -241,7 +226,4 @@
   try {
     if (sessionStorage.getItem(VIEW_KEY) === "local") resumeLocalGame();
   } catch (err) {}
-
-  // Expose a tiny API so multiplayer.js can hide the menu if needed.
-  window.Local = { showView, menuView, localView };
 })();
