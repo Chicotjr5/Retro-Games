@@ -38,6 +38,30 @@ const Game = (function () {
   let retryBtn = null;
   let keepPlayingBtn = null;
 
+  // localStorage can throw (blocked storage, private mode). Without these guards a
+  // failed save in move() would leave `animating` stuck and freeze the board.
+  function storageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (err) {
+      /* storage unavailable: the game keeps working, nothing is persisted */
+    }
+  }
+
+  function storageRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (err) {}
+  }
+
   function init() {
     boardEl = document.getElementById("board");
     scoreEl = document.getElementById("current-score");
@@ -270,10 +294,10 @@ const Game = (function () {
 
       if (!keepPlaying && hasWon()) {
         won = true;
-        showMessage("You win!");
+        showMessage("¡Has ganado!");
       } else if (!canMove()) {
         gameOver = true;
-        showMessage("Game over!");
+        showMessage("¡Fin del juego!");
         clearState(); // finished games are not restored
       }
 
@@ -319,12 +343,12 @@ const Game = (function () {
   }
 
   function loadBestScore() {
-    const saved = localStorage.getItem(MODES[mode].storage);
-    return saved ? parseInt(saved, 10) : 0;
+    const saved = storageGet(MODES[mode].storage);
+    return parseInt(saved, 10) || 0;
   }
 
   function saveBestScore() {
-    localStorage.setItem(MODES[mode].storage, bestScore.toString());
+    storageSet(MODES[mode].storage, bestScore.toString());
   }
 
   // ----- Game state persistence -----
@@ -342,18 +366,18 @@ const Game = (function () {
       keepPlaying: keepPlaying,
       gameOver: gameOver,
     };
-    localStorage.setItem(stateKey(), JSON.stringify(state));
+    storageSet(stateKey(), JSON.stringify(state));
   }
 
   function clearState() {
-    localStorage.removeItem(stateKey());
+    storageRemove(stateKey());
   }
 
   // Restore a saved game for the current mode. Returns true if a valid,
   // unfinished game was restored.
   function loadSavedState() {
     try {
-      const raw = localStorage.getItem(stateKey());
+      const raw = storageGet(stateKey());
       if (!raw) return false;
       const state = JSON.parse(raw);
       const validGrid =
@@ -373,7 +397,7 @@ const Game = (function () {
 
       updateScoreDisplay();
       render();
-      if (won && !keepPlaying) showMessage("You win!");
+      if (won && !keepPlaying) showMessage("¡Has ganado!");
       return true;
     } catch (err) {
       return false;
@@ -494,6 +518,8 @@ const Game = (function () {
   function setupInput() {
     // Keyboard controls
     document.addEventListener("keydown", (e) => {
+      // Ctrl/Cmd/Alt combinations belong to the browser (Ctrl+S, Ctrl+D, ...).
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       switch (e.key) {
         case "ArrowUp":
         case "w":
